@@ -17,9 +17,6 @@ export const getAll = async (req, res) => {
     }
 };
 
-// GetByDisponibilidade
-
-
 //GetById
 
 export const getFoodById = async (req, res) => {
@@ -55,8 +52,20 @@ export const create = async (req, res) => {
 
         if (!name) return res.status(400).json({ error: 'O nome é obrigatório!' });
         if (!description) return res.status(400).json({ error: 'A descrição é obrigatória!' });
-        if (price === undefined || Number(price) <= 0 ) return res.status(400).json({ error: 'O preço é obrigatório!' });
         if (!category) return res.status(400).json({ error: 'A categoria é obrigatória!' });
+        if (!price) return res.status(400).json({ error: 'O preço é obrigatório!' });
+
+        // Validação preço
+
+        if (price === undefined || isNaN(price) || Number(price) <= 0 ) return res.status(400).json({ error: 'O preço deve ser um número positivo!' });
+       
+        // Verificação se categoria é válida
+
+        const validCategories = ['Lanche', 'Pizza', 'Prato', 'Bebida', 'Sobremesa', 'Porção'];
+
+        if (!validCategories.includes(category)) {
+            return res.status(400).json({error: 'Categoria inválida.'})
+        }
 
         const data = await model.create({
             name,
@@ -98,7 +107,7 @@ export const update = async (req, res) => {
 
         const data = await model.update(id, req.body);
         res.json({
-            message: `O registro "${data.name}" foi atualizado com sucesso!`,
+            message: `O registro '${data.name}' foi atualizado com sucesso!`,
             data,
         });
     } catch (error) {
@@ -122,7 +131,7 @@ export const remove = async (req, res) => {
 
         await model.remove(id);
         res.json({
-            message: `O registro "${food.name}" foi deletado com sucesso!`,
+            message: `O registro '${food.name}' foi deletado com sucesso!`,
             deletado: food,
         });
     } catch (error) {

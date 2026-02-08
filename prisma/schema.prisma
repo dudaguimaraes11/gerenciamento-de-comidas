@@ -7,13 +7,13 @@ datasource db {
 }
 
 model Food {
-    id          Int      @id @default(autoincrement())
+    id          Int         @id @default(autoincrement())
     name        String
     description String
-    price       Decimal @db.Decimal(10,2)
+    price       Decimal     @db.Decimal(10,2)
     category    String
-    available   Boolean
-    createdAt   DateTime @default(now())
+    available   Boolean     @default(true)
+    createdAt   DateTime    @default(now())
 
     @@map("food")
 }
